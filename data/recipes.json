@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Tomato Pasta",
+    "ingredients": ["tomato", "pasta", "onion", "garlic", "olive oil"],
+    "instructions": ["Boil pasta until al dente", "Cook onion and garlic in olive oil", "Add tomato and simmer", "Mix pasta with sauce and serve"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 20,
+    "nutrition": { "calories": 400, "protein": "12g" }
+  },
+  {
+    "name": "Veggie Stir Fry",
+    "ingredients": ["broccoli", "carrot", "bell pepper", "soy sauce", "ginger"],
+    "instructions": ["Chop vegetables", "Stir fry with ginger and soy sauce", "Serve hot with rice"],
+    "diet": "vegan",
+    "difficulty": "medium",
+    "time": 15,
+    "nutrition": { "calories": 250, "protein": "8g" }
+  },
+  {
+    "name": "Chicken Curry",
+    "ingredients": ["chicken", "onion", "garlic", "tomato", "spices"],
+    "instructions": ["Saute onion and garlic", "Add spices and chicken", "Cook until chicken is done", "Add tomato and simmer", "Serve with rice"],
+    "diet": "non-vegetarian",
+    "difficulty": "medium",
+    "time": 40,
+    "nutrition": { "calories": 500, "protein": "35g" }
+  },
+  {
+    "name": "Vegan Salad",
+    "ingredients": ["lettuce", "tomato", "cucumber", "olive oil", "lemon juice"],
+    "instructions": ["Chop vegetables", "Mix with olive oil and lemon juice", "Serve fresh"],
+    "diet": "vegan",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 150, "protein": "3g" }
+  },
+  {
+    "name": "Grilled Cheese Sandwich",
+    "ingredients": ["bread", "cheese", "butter"],
+    "instructions": ["Butter bread slices", "Place cheese between slices", "Grill until golden"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 300, "protein": "10g" }
+  },
+  {
+    "name": "Pancakes",
+    "ingredients": ["flour", "milk", "egg", "sugar", "baking powder"],
+    "instructions": ["Mix dry ingredients", "Add milk and egg", "Cook on griddle until golden"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 20,
+    "nutrition": { "calories": 350, "protein": "8g" }
+  },
+  {
+    "name": "Scrambled Eggs",
+    "ingredients": ["egg", "milk", "salt", "butter"],
+    "instructions": ["Whisk eggs with milk", "Cook in butter until fluffy", "Season with salt"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 200, "protein": "12g" }
+  },
+  {
+    "name": "Quinoa Salad",
+    "ingredients": ["quinoa", "tomato", "cucumber", "olive oil", "lemon juice"],
+    "instructions": ["Cook quinoa", "Chop vegetables", "Mix everything with olive oil and lemon juice"],
+    "diet": "vegan",
+    "difficulty": "medium",
+    "time": 25,
+    "nutrition": { "calories": 220, "protein": "6g" }
+  },
+  {
+    "name": "Beef Stir Fry",
+    "ingredients": ["beef", "broccoli", "soy sauce", "garlic", "ginger"],
+    "instructions": ["Slice beef thinly", "Stir fry with vegetables and sauce", "Serve hot"],
+    "diet": "non-vegetarian",
+    "difficulty": "medium",
+    "time": 25,
+    "nutrition": { "calories": 450, "protein": "30g" }
+  },
+  {
+    "name": "Omelette",
+    "ingredients": ["egg", "onion", "tomato", "salt", "pepper"],
+    "instructions": ["Beat eggs", "Cook onion and tomato", "Add eggs and cook until set"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 180, "protein": "11g" }
+  },
+  {
+    "name": "Chickpea Curry",
+    "ingredients": ["chickpeas", "onion", "tomato", "spices", "garlic"],
+    "instructions": ["Saute onion and garlic", "Add spices and chickpeas", "Cook until thick", "Serve with rice"],
+    "diet": "vegan",
+    "difficulty": "medium",
+    "time": 35,
+    "nutrition": { "calories": 350, "protein": "15g" }
+  },
+  {
+    "name": "Fruit Smoothie",
+    "ingredients": ["banana", "strawberry", "milk", "honey"],
+    "instructions": ["Blend all ingredients until smooth", "Serve chilled"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 5,
+    "nutrition": { "calories": 180, "protein": "4g" }
+  },
+  {
+    "name": "Grilled Chicken",
+    "ingredients": ["chicken", "olive oil", "salt", "pepper", "herbs"],
+    "instructions": ["Marinate chicken with oil and herbs", "Grill until cooked through"],
+    "diet": "non-vegetarian",
+    "difficulty": "medium",
+    "time": 30,
+    "nutrition": { "calories": 400, "protein": "35g" }
+  },
+  {
+    "name": "Vegetable Soup",
+    "ingredients": ["carrot", "celery", "onion", "tomato", "vegetable broth"],
+    "instructions": ["Chop vegetables", "Cook in broth until tender", "Serve hot"],
+    "diet": "vegan",
+    "difficulty": "easy",
+    "time": 25,
+    "nutrition": { "calories": 150, "protein": "4g" }
+  },
+  {
+    "name": "Tofu Stir Fry",
+    "ingredients": ["tofu", "broccoli", "soy sauce", "garlic", "ginger"],
+    "instructions": ["Cube tofu", "Stir fry with vegetables and sauce", "Serve hot"],
+    "diet": "vegan",
+    "difficulty": "medium",
+    "time": 20,
+    "nutrition": { "calories": 250, "protein": "14g" }
+  },
+  {
+    "name": "Caprese Salad",
+    "ingredients": ["tomato", "mozzarella", "basil", "olive oil"],
+    "instructions": ["Slice tomato and mozzarella", "Layer with basil", "Drizzle olive oil and serve"],
+    "diet": "vegetarian",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 220, "protein": "10g" }
+  },
+  {
+    "name": "Spaghetti Bolognese",
+    "ingredients": ["spaghetti", "ground beef", "tomato", "onion", "garlic"],
+    "instructions": ["Cook spaghetti", "Make meat sauce with beef and tomato", "Combine and serve"],
+    "diet": "non-vegetarian",
+    "difficulty": "medium",
+    "time": 35,
+    "nutrition": { "calories": 500, "protein": "28g" }
+  },
+  {
+    "name": "Veggie Wrap",
+    "ingredients": ["tortilla", "lettuce", "tomato", "cucumber", "hummus"],
+    "instructions": ["Spread hummus on tortilla", "Add vegetables", "Roll and serve"],
+    "diet": "vegan",
+    "difficulty": "easy",
+    "time": 10,
+    "nutrition": { "calories": 200, "protein": "6g" }
+  },
+  {
+    "name": "Mushroom Risotto",
+    "ingredients": ["rice", "mushroom", "onion", "vegetable broth", "parmesan"],
+    "instructions": ["Saute onion and mushrooms", "Cook rice with broth slowly", "Add parmesan and serve"],
+    "diet": "vegetarian",
+    "difficulty": "medium",
+    "time": 40,
+    "nutrition": { "calories": 450, "protein": "12g" }
+  },
+  {
+    "name": "Avocado Toast",
+    "ingredients": ["bread", "avocado", "lemon", "salt", "pepper"],
+    "instructions": ["Toast bread", "Mash avocado with lemon, salt, pepper", "Spread on toast and serve"],
+    "diet": "vegan",
+    "difficulty": "easy",
+    "time": 5,
+    "nutrition": { "calories": 180, "protein": "4g" }
+  }
+]
