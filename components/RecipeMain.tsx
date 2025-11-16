@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useState } from "react";
 import IngredientInput from "./IngredientInput";
 import ImageUpload from "./ImageUpload";
@@ -13,34 +14,34 @@ export default function RecipeMain() {
   const [loading, setLoading] = useState(false);
   const [recipes, setRecipes] = useState<any[]>([]);
 
-  const [favorites, setFavorites] = useState<any[]>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("favorites");
-      return saved ? JSON.parse(saved) : [];
-    }
-    return [];
-  });
+    useEffect(() => {
+      localStorage.removeItem("lastRecipes");
+      setRecipes([]);
+    }, []);
 
-  const [ratings, setRatings] = useState<{ [key: string]: number }>(() => {
+
+//addtofavorite
+
+const addToFavorites = (recipe: any) => {
+  const saved = JSON.parse(localStorage.getItem("favorites") || "[]");
+  const exists = saved.some((r: any) => r.name === recipe.name);
+  if (exists) {
+    alert("Already added to favorites");
+    return;
+  }
+  const updated = [...saved, recipe];
+  localStorage.setItem("favorites", JSON.stringify(updated));
+  // 🔥 Tell Favorites page to update liv
+  window.dispatchEvent(new Event("favoritesUpdated"));
+};
+
+ const [ratings, setRatings] = useState<{ [key: string]: number }>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("ratings");
       return saved ? JSON.parse(saved) : {};
     }
     return {};
   });
-
-
-const addToFavorites = (recipe: any) => {
-  if (!favorites.find((r) => r.name === recipe.name)) {
-    const newFavorites = [...favorites, recipe];
-    setFavorites(newFavorites);
-    localStorage.setItem("favorites", JSON.stringify(newFavorites));
-    alert(`${recipe.name} added to favorites!`);
-  } else {
-    alert(`${recipe.name} is already in favorites!`);
-  }
-};
-
 
 const rateRecipe = (recipe: any, value: string) => {
   const rating = parseInt(value);
@@ -52,16 +53,23 @@ const rateRecipe = (recipe: any, value: string) => {
   alert(`You rated ${recipe.name} ${rating}⭐`);
 };
 
-
-
-    console.log("Current ingredients:", ingredients);
+console.log("Current ingredients:", ingredients);
 const updateIngredients = (newItems: string[]) => {
   setIngredients(newItems);
-
+  setRecipes([]);
+  localStorage.removeItem("lastRecipes");
 };
-  const handleGenerate = async () => {
-    setLoading(true);
 
+
+ const handleGenerate = async () => {
+  if (ingredients.length === 0) {
+    alert("Please add at least one ingredient.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
     const response = await fetch("/api/recipes", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -71,9 +79,21 @@ const updateIngredients = (newItems: string[]) => {
     const data = await response.json();
     console.log("API Response:", data);
 
-    setRecipes(data.recipes || []);
-    setLoading(false);
-  };
+    if (data?.recipes) {
+      setRecipes(data.recipes);
+      localStorage.setItem("lastRecipes", JSON.stringify(data.recipes));
+    } else {
+      alert("❌ AI did not return recipes. Try again.");
+    }
+  } catch (error) {
+    console.error("Recipe API Error:", error);
+    alert("❌ Server error. Try again later.");
+  }
+
+  setLoading(false);
+  setIngredients([]);
+};
+
 
   return (
     <div className="min-h-screen w-full flex justify-center items-start pt-24 bg-gradient from-blue-100 to-blue-200">
@@ -91,7 +111,11 @@ const updateIngredients = (newItems: string[]) => {
         {/* Form */}
         <div className="flex flex-col items-center w-full bg-blue-50 shadow-xl rounded-b-2xl gap-6 p-6">
 
-          <IngredientInput onChange={updateIngredients} />
+          <IngredientInput
+            onChange={updateIngredients}
+            ingredients={ingredients}
+          />
+
           <ImageUpload onDetected={updateIngredients} />
 
           {/* Dropdowns */}
@@ -162,26 +186,46 @@ const updateIngredients = (newItems: string[]) => {
                     ⏱ {recipe.time} mins | ⭐ {recipe.difficulty} | 🥗 {recipe.diet}
                   </p>
 
-                  <h3 className="mt-3 font-semibold">Ingredients:</h3>
-                  <ul className="list-disc ml-6 text-gray-700">
-                    {recipe.ingredients.map((item: string, i: number) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
+                 <h3 className="mt-3 font-semibold">Ingredients:</h3>
+                    <ul className="list-disc ml-6 text-gray-700">
+                      {recipe.ingredients?.map((item: string, i: number) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+
+                    {/* Instructions */}
+                    {recipe.instructions && (
+                      <>
+                        <h3 className="mt-3 font-semibold">Instructions:</h3>
+                        <ol className="list-decimal ml-6 text-gray-700">
+                          {recipe.instructions.map((step: string, i: number) => (
+                            <li key={i} className="mb-1">{step}</li>
+                          ))}
+                        </ol>
+                      </>
+                    )}
+
+                    {/* Nutrition */}
+                    {recipe.nutrition && (
+                      <p className="mt-3 text-gray-700">
+                        🔥 {recipe.nutrition.calories ?? "N/A"} kcal
+                        {recipe.nutrition.protein && ` | 💪 Protein: ${recipe.nutrition.protein}`}
+                      </p>
+                    )}
 
           {/* Add favorites button and rating select here */}
           <div className="mt-3 flex gap-3 items-center">
-            <button
-              onClick={() => addToFavorites(recipe)}
-              className="bg-red-500 text-white px-3 py-1 rounded-md hover:bg-red-600"
-            >
-              ❤️ Favorite
-            </button>
+                <button
+                onClick={() => addToFavorites(recipe)}
+                  className="bg-red-400 text-white px-3 py-1 rounded-md hover:bg-red-600"
+                >
+                  Favorite
+                </button>
 
                     <select
                       onChange={(e) => rateRecipe(recipe, e.target.value)}
                       value={ratings[recipe.name] || ""} // show saved rating
-                      className="border p-1 rounded-md"
+                      className="border-none p-1 rounded-md"
                     >
                       <option value="">Rate</option>
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -192,6 +236,7 @@ const updateIngredients = (newItems: string[]) => {
                 </select>
 
           </div>
+          
        </div>
            ))}
       </div>
@@ -212,26 +257,7 @@ const updateIngredients = (newItems: string[]) => {
                 ))}
               </div>
             </div>
-)}
-
-{/* Display Favorites Section */}
-                   
-{favorites.length > 0 && (
-  <div className="mt-10 w-full bg-yellow-50 p-4 rounded-xl shadow">
-    <h3 className="font-bold mb-2 text-lg">Favorites:</h3>
-    <div className="flex flex-wrap gap-2">
-      {favorites.map((recipe, idx) => (
-        <span
-          key={idx}
-          className="bg-yellow-200 text-yellow-800 px-3 py-1 rounded-full text-sm shadow"
-        >
-          {recipe.name}
-        </span>
-      ))}
-    </div>
-  </div>
-)}
-                   
+  )}               
         </div>
 
       </main>

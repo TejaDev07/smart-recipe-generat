@@ -4,28 +4,30 @@ import { useState } from "react";
 
 export default function IngredientInput({
   onChange,
+  ingredients,
 }: {
   onChange: (ingredients: string[]) => void;
+  ingredients: string[];
 }) {
   const [input, setInput] = useState("");
 
   const handleAdd = () => {
     if (!input.trim()) return;
 
-    // split by comma and trim
-    const newIngredients = input
+    const newItems = input
       .split(",")
       .map((i) => i.trim())
       .filter((i) => i !== "");
 
-    onChange(newIngredients);
+    const updatedIngredients = [...ingredients, ...newItems];
+
+    onChange(updatedIngredients);
     setInput("");
   };
 
   return (
     <div className="w-full bg-white p-4 rounded-xl shadow-md">
       <label className="font-medium text-lg">Enter Ingredients</label>
-
       <input
         type="text"
         placeholder="e.g., tomato, onion, cheese"

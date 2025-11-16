@@ -1,49 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import Tesseract from "tesseract.js";
+import * as ml5 from "ml5";
 
-export default function ImageUpload({
-  onDetected,
-}: {
-  onDetected: (ingredients: string[]) => void;
-}) {
+export default function ImageUpload({ onDetected }: { onDetected: (ingredients: string[]) => void }) {
   const [loading, setLoading] = useState(false);
-  const [resultText, setResultText] = useState("");
+  const [detectedItems, setDetectedItems] = useState<string[]>([]);
 
   const handleImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setLoading(true);
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
 
-    // Run OCR with Tesseract.js
-    try {
-      const { data } = await Tesseract.recognize(file, "eng", {
-        logger: (m) => console.log(m), // optional: shows progress in console
-      });
+    img.onload = async () => {
+      try {
+        const detector = await ml5.objectDetector("cocossd");
+        const results = await detector.detect(img);
 
-      const text = data.text;
-      setResultText(text);
-
-      // Split text into ingredients (handle newlines, commas, spaces)
-      const ingredients = text
-        .split(/[\n,]+/)
-        .map((i) => i.trim().toLowerCase())
-        .filter((i) => i.length > 0);
-
-      onDetected(ingredients);
-    } catch (error) {
-      console.error("OCR error:", error);
-      alert("Failed to detect ingredients from image.");
-    } finally {
-      setLoading(false);
-    }
+        const items = results.map(r => r.label); // get detected object names
+        setDetectedItems(items);
+        onDetected(items); // send to parent component
+      } catch (err) {
+        console.error("Detection error:", err);
+        alert("Failed to detect objects in image.");
+      } finally {
+        setLoading(false);
+      }
+    };
   };
 
   return (
     <div className="w-full bg-white p-4 rounded-xl shadow-md mt-4">
-      <label className="font-medium text-lg">Upload Ingredient Image</label>
+      <label className="font-medium text-lg">Upload Image</label>
       <input
         type="file"
         onChange={handleImage}
@@ -52,10 +43,17 @@ export default function ImageUpload({
 
       {loading && <p className="mt-2 text-gray-600">⏳ Detecting ingredients...</p>}
 
-      {resultText && (
-        <p className="mt-2 text-gray-700">
-          Detected text: <span className="font-semibold">{resultText}</span>
-        </p>
+      {detectedItems.length > 0 && (
+        <div className="mt-2">
+          <p className="text-gray-700 font-semibold">Detected items:</p>
+          <div className="flex flex-wrap gap-2 mt-1">
+            {detectedItems.map((item, idx) => (
+              <span key={idx} className="bg-green-200 text-green-800 px-3 py-1 rounded-full text-sm shadow">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );
